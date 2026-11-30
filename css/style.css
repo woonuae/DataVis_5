@@ -1,3 +1,7 @@
+/* =========================================================
+   ROAD INJURIES IN AUSTRALIA — MAIN STYLESHEET
+   Responsive layout: desktop, tablet and mobile
+   ========================================================= */
 
 /* ---------- Colour palette ---------- */
 :root {
@@ -8,13 +12,11 @@
   --rule: #e5d9f5;
   --focus: #7138c8;
 
-  /* Interface colours */
   --ui-purple: #7138c8;
   --ui-purple-dark: #32105b;
   --ui-lavender: #a77beb;
   --ui-light: #f0e7ff;
 
-  /* Data colours — keep consistent meanings */
   --c-increase: #009e73;
   --c-decrease: #d55e00;
   --c-male: #0072b2;
@@ -25,23 +27,27 @@
 
   --font-sans: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-  --max: 1080px;
+
+  --max: 1600px;
+  --nav-height: 76px;
 
   color-scheme: light only;
 }
 
+/* ---------- Global ---------- */
 * {
   box-sizing: border-box;
 }
 
-/* ---------- General ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: var(--nav-height);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -51,9 +57,12 @@ body {
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-a { color: var(--c-male); }
+a {
+  color: var(--c-male);
+}
 
 :focus-visible {
   outline: 3px solid var(--focus);
@@ -62,26 +71,31 @@ a { color: var(--c-male); }
 
 .skip-link {
   position: absolute;
-  left: 12px;
   top: -48px;
-  z-index: 30;
+  left: 12px;
+  z-index: 1100;
+  padding: 8px 12px;
   background: var(--ink);
   color: #fff;
-  padding: 8px 12px;
 }
 
-.skip-link:focus { top: 12px; }
+.skip-link:focus {
+  top: 12px;
+}
 
 /* ---------- Navigation ---------- */
 .site-nav {
   position: sticky;
   top: 0;
   z-index: 1000;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+
   padding: 14px max(20px, calc((100% - var(--max)) / 2));
+
   background: var(--ui-purple-dark);
   box-shadow: 0 4px 16px rgba(50, 16, 91, 0.18);
 }
@@ -99,6 +113,7 @@ a { color: var(--c-male); }
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
+
   margin: 0;
   padding: 0;
   list-style: none;
@@ -106,18 +121,22 @@ a { color: var(--c-male); }
 
 .site-nav ul a {
   display: block;
+  padding: 9px 12px;
+
+  border-radius: 24px;
+
   color: #e5d5ff;
   font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
-  padding: 9px 12px;
-  border-radius: 24px;
-  transition: 0.2s ease;
+  white-space: nowrap;
+
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .site-nav ul a:hover {
   color: #fff;
-  background: rgba(255,255,255,0.13);
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .site-nav ul a.active {
@@ -128,38 +147,40 @@ a { color: var(--c-male); }
 
 /* ---------- Main layout ---------- */
 main {
+  width: 90%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0;
 }
 
 /* ---------- Hero section ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
   grid-template-areas:
     "eyebrow eyebrow"
     "title caveat"
     "lede caveat";
-  gap: 18px 36px;
   align-items: center;
+  gap: 22px 48px;
 
-  padding: 58px 42px;
   margin: 24px 0 32px;
+  padding: 58px 48px;
 
   background:
-    radial-gradient(circle at 90% 10%, rgba(190,145,255,0.35), transparent 35%),
+    radial-gradient(circle at 90% 10%, rgba(190, 145, 255, 0.35), transparent 35%),
     linear-gradient(135deg, #32105b, #54218b 60%, #7138c8);
 
   color: #fff;
   border: none;
   border-radius: 24px;
-  box-shadow: 0 12px 30px rgba(50,16,91,0.18);
+  box-shadow: 0 12px 30px rgba(50, 16, 91, 0.18);
 }
 
 .hero .eyebrow {
   grid-area: eyebrow;
   margin: 0;
+
   color: #e5d5ff;
   font-size: 0.85rem;
   font-weight: 700;
@@ -169,23 +190,25 @@ main {
 
 .hero h1 {
   grid-area: title;
-  max-width: 15ch;
+  max-width: 14ch;
   margin: 0;
+
   color: #fff;
   font-family: var(--font-serif);
-  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-size: clamp(2.45rem, 3.15vw, 3.35rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .hero .lede {
   grid-area: lede;
-  max-width: 58ch;
+  max-width: 68ch;
   margin: 0;
   color: #f1eaff;
   font-size: 1rem;
   line-height: 1.75;
+  text-align: justify;
 }
 
 .hero .caveat {
@@ -193,17 +216,19 @@ main {
   width: 100%;
   max-width: none;
   padding: 22px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
+
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-left: 4px solid #c9a8ff;
   border-radius: 14px;
+
   color: #fff;
 }
 
 .hero .caveat h2 {
+  margin: 0 0 12px;
   color: #fff;
   font-size: 1.05rem;
-  margin: 0 0 12px;
 }
 
 .hero .caveat ul {
@@ -212,35 +237,41 @@ main {
 }
 
 .hero .caveat li {
-  font-size: 0.87rem;
-  line-height: 1.6;
+  text-align: justify;
 }
 
-.hero .caveat li + li { margin-top: 8px; }
+.hero .caveat li + li {
+  margin-top: 8px;
+}
 
 /* ---------- Story sections ---------- */
 .story-section {
-  padding: 38px;
   margin: 30px 0;
-  background: #fff;
+  padding: 38px;
+
+  background: var(--panel);
   border: 1px solid var(--rule);
   border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(50,16,91,0.05);
+  box-shadow: 0 5px 20px rgba(50, 16, 91, 0.05);
 }
 
-.story-section:last-child { margin-bottom: 30px; }
+.story-section:last-child {
+  margin-bottom: 30px;
+}
 
 .q-label {
   margin: 0 0 6px;
+
   color: var(--ui-purple);
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.09em;
+  text-transform: uppercase;
 }
 
 .story-section h2 {
   margin: 0 0 14px;
+
   color: var(--ui-purple-dark);
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 2.6vw, 2rem);
@@ -249,17 +280,19 @@ main {
 }
 
 .finding {
-  max-width: 64ch;
+  max-width: none;
   margin: 0 0 10px;
   color: #482078;
   font-size: 1.15rem;
   font-weight: 500;
+  text-align: justify;
 }
 
 .explain {
-  max-width: 70ch;
+  max-width: none;
   margin: 0 0 22px;
   color: var(--muted);
+  text-align: justify;
 }
 
 .note {
@@ -269,19 +302,13 @@ main {
 }
 
 /* ---------- Charts ---------- */
-.chart-card { margin: 0; }
-
-#age-footnote,
-#fn-np-note {
-  display: block;
-  margin-top: 4px;
+.chart-card {
+  min-width: 0;
+  margin: 0;
 }
 
-.chart-card figcaption {
-  max-width: 80ch;
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 0.88rem;
+.chart {
+  min-width: 0;
 }
 
 .chart svg {
@@ -291,6 +318,20 @@ main {
   overflow: visible;
 }
 
+.chart-card figcaption {
+  max-width: 80ch;
+  margin-top: 10px;
+
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+#age-footnote,
+#fn-np-note {
+  display: block;
+  margin-top: 4px;
+}
+
 .axis text {
   fill: var(--muted);
   font-family: var(--font-sans);
@@ -298,15 +339,22 @@ main {
 }
 
 .axis path,
-.axis line { stroke: var(--rule); }
+.axis line {
+  stroke: var(--rule);
+}
 
 .axis-title {
   fill: var(--muted);
   font-size: 13px;
 }
 
-.gridline line { stroke: #eceef1; }
-.gridline path { display: none; }
+.gridline line {
+  stroke: #eceef1;
+}
+
+.gridline path {
+  display: none;
+}
 
 .annotation line {
   stroke: var(--muted);
@@ -318,7 +366,9 @@ main {
   font-size: 12.5px;
 }
 
-.annotation .sub { fill: var(--muted); }
+.annotation .sub {
+  fill: var(--muted);
+}
 
 .value-label {
   fill: var(--ink);
@@ -332,8 +382,13 @@ main {
 }
 
 /* Focusable chart marks */
-.mark { cursor: pointer; }
-.mark:focus { outline: none; }
+.mark {
+  cursor: pointer;
+}
+
+.mark:focus {
+  outline: none;
+}
 
 .mark:focus-visible,
 .mark.is-active {
@@ -345,21 +400,25 @@ main {
 .controls {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin: 0 0 14px;
 }
 
 .toggle {
   padding: 8px 14px;
+
   border: 1.5px solid var(--ui-purple);
   border-radius: 24px;
   background: #fff;
+
   color: var(--ui-purple-dark);
   font: inherit;
   font-size: 0.92rem;
   font-weight: 600;
+
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .toggle[aria-pressed="true"] {
@@ -386,33 +445,49 @@ main {
   border-radius: 2px;
 }
 
-.swatch.up { background: var(--c-increase); }
-.swatch.down { background: var(--c-decrease); }
-.swatch.male { background: var(--c-male); }
-.swatch.female { background: var(--c-female); }
+.swatch.up {
+  background: var(--c-increase);
+}
 
-/* ---------- State cards (Q3) ---------- */
+.swatch.down {
+  background: var(--c-decrease);
+}
+
+.swatch.male {
+  background: var(--c-male);
+}
+
+.swatch.female {
+  background: var(--c-female);
+}
+
+/* ---------- Q3: State cards ---------- */
 .small-multiples {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
 .panel {
+  min-width: 0;
   padding: 12px 10px 6px;
+
   background: #fff;
   border: 1px solid var(--rule);
   border-radius: 12px;
+
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-.panel:focus { outline: none; }
+.panel:focus {
+  outline: none;
+}
 
 .panel:hover,
 .panel:focus-visible,
 .panel.is-active {
   border-color: var(--ui-purple);
-  box-shadow: 0 5px 16px rgba(113,56,200,0.12);
+  box-shadow: 0 5px 16px rgba(113, 56, 200, 0.12);
 }
 
 .panel h3 {
@@ -434,272 +509,12 @@ main {
   font-size: 0.8rem;
 }
 
-/* ---------- Q5 two-column layout ---------- */
-.two-col {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 32px;
-  align-items: start;
-}
-
-/* ---------- Takeaways ---------- */
-.takeaways {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin: 8px 0 28px;
-}
-
-.takeaways article {
-  padding: 14px 16px;
-  background: #f7f3ff;
-  border: 1px solid var(--rule);
-  border-top: 4px solid var(--ui-purple);
-  border-radius: 10px;
-}
-
-.takeaways h3 {
-  margin: 0 0 6px;
-  color: var(--ui-purple-dark);
-  font-size: 1.05rem;
-}
-
-.takeaways p {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* ---------- Other information boxes ---------- */
-.story-section > .caveat {
-  max-width: 72ch;
-  padding: 16px 22px;
-  background: var(--ui-light);
-  border-left: 4px solid var(--ui-purple);
-  border-radius: 10px;
-  color: var(--ink);
-  font-size: 0.95rem;
-}
-
-.story-section > .caveat h2,
-.story-section > .caveat h3 {
-  margin: 0 0 6px;
-  color: var(--ui-purple-dark);
-  font-size: 1rem;
-}
-
-.story-section > .caveat ul {
-  margin: 0;
-  padding-left: 20px;
-}
-
-.story-section > .caveat li + li { margin-top: 6px; }
-
-/* ---------- Footer ---------- */
-.site-footer {
-  padding: 28px max(20px, calc((100% - var(--max)) / 2)) 40px;
-  background: var(--ui-purple-dark);
-  color: #e5d5ff;
-  font-size: 0.88rem;
-}
-
-.site-footer p { margin: 0 0 6px; }
-.site-footer a { color: #d6baff; }
-
-/* ---------- Tooltip ---------- */
-.tooltip {
-  position: absolute;
-  z-index: 40;
-  max-width: 260px;
-  padding: 8px 12px;
-  background: var(--ui-purple-dark);
-  color: #fff;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  pointer-events: none;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-}
-
-.tooltip strong { display: block; }
-
-/* ---------- Tablet ---------- */
-@media (max-width: 900px) {
-  .site-nav {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .site-nav ul {
-    flex-wrap: nowrap;
-    max-width: 100%;
-    overflow-x: auto;
-    padding-bottom: 5px;
-  }
-
-  .site-nav ul a { white-space: nowrap; }
-
-  .hero {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "eyebrow"
-      "title"
-      "lede"
-      "caveat";
-    padding: 40px 30px;
-  }
-
-  .hero h1 { max-width: 18ch; }
-
-  .small-multiples { grid-template-columns: repeat(2, 1fr); }
-
-  .two-col,
-  .takeaways { grid-template-columns: 1fr; }
-}
-
-/* ---------- Mobile ---------- */
-@media (max-width: 600px) {
-  body { font-size: 16px; }
-
-  main { padding: 0 16px; }
-
-  .site-nav { padding: 10px 16px; }
-
-  .site-nav ul {
-    width: 100%;
-    gap: 12px;
-    padding: 4px 0 8px;
-    scrollbar-width: thin;
-  }
-
-  .site-nav ul a { font-size: 0.82rem; }
-
-  .hero {
-    padding: 30px 22px;
-    margin-top: 16px;
-    border-radius: 18px;
-    gap: 16px;
-  }
-
-  .hero h1 { font-size: 2.35rem; }
-
-  .hero .caveat { padding: 18px; }
-
-  .story-section {
-    padding: 24px 18px;
-    margin: 20px 0;
-    border-radius: 16px;
-  }
-
-  .story-section h2 { font-size: 1.6rem; }
-
-  .finding { font-size: 1.05rem; }
-
-  .small-multiples {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .panel { padding: 12px; }
-
-  .chart-card figcaption {
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-
-  .toggle {
-    padding: 8px 12px;
-    font-size: 0.88rem;
-  }
-
-  .takeaways { gap: 14px; }
-
-  .site-footer { padding: 24px 16px 32px; }
-}
-
-/* Q4: Compact age and sex tooltip */
-#tooltip:has(.q4-tooltip) {
-  width: max-content;
-  max-width: 220px;
-  padding: 12px 15px;
-  font-size: 13px;
-  line-height: 1.45;
-  box-sizing: border-box;
-}
-
-.q4-tooltip-values {
-  margin-top: 8px;
-}
-
-.q4-tooltip-difference {
-  margin-top: 10px;
-}
-
-.q4-tooltip-share {
-  margin-top: 10px;
-  font-size: 12px;
-}
-
-
-/* =========================================================
-   Q3: Visualisation toggle
-   ========================================================= */
-
-.q3-controls {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.q3-view-btn {
-  padding: 9px 18px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-}
-
-.q3-view-btn:hover {
-  background: rgba(100, 100, 100, 0.1);
-}
-
-.q3-view-btn.active {
-  background: #263b59;
-  color: white;
-  border-color: #263b59;
-}
-
-.q3-view-btn:focus-visible {
-  outline: 3px solid #7da7df;
-  outline-offset: 3px;
-}
-
-.q3-description {
-  margin: 0 0 18px;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--muted, #666);
-}
-
-
-/* =========================================================
-   Q3 – STATES AND TERRITORIES
-   Toggle, line chart grid and heatmap styling
-   ========================================================= */
-
-/* Override the original small-multiples layout on Q3
-   so controls and description do not become grid items. */
-
+/* ---------- Q3: Visualisation controls ---------- */
 #chart-states.small-multiples {
   display: block !important;
   width: 100%;
   min-width: 0;
 }
-
-/* Toggle buttons */
 
 #chart-states .q3-controls {
   display: flex !important;
@@ -708,6 +523,7 @@ main {
   justify-content: flex-start !important;
   flex-wrap: wrap;
   gap: 10px;
+
   width: 100%;
   margin: 22px 0 18px;
 }
@@ -717,58 +533,58 @@ main {
   flex: 0 0 auto !important;
   align-items: center;
   justify-content: center;
+
   min-width: 125px;
   min-height: 46px;
   padding: 10px 22px;
+
   border: 1px solid #ded3ef;
   border-radius: 9px;
-  background: #ffffff;
+  background: #fff;
+
   color: #35145b;
   font: inherit;
   font-size: 0.95rem;
+
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 #chart-states .q3-view-btn:hover {
-  border-color: #7138c8;
+  border-color: var(--ui-purple);
   background: #f5efff;
 }
 
 #chart-states .q3-view-btn.active {
   background: #293e60;
   border-color: #293e60;
-  color: #ffffff;
+  color: #fff;
 }
 
 #chart-states .q3-view-btn:focus-visible {
-  outline: 3px solid #a77beb;
+  outline: 3px solid var(--ui-lavender);
   outline-offset: 3px;
 }
-
-/* Description */
 
 #chart-states .q3-description {
   display: block;
   width: 100%;
   margin: 0 0 22px;
+
   color: #766987;
   font-size: 0.95rem;
   line-height: 1.65;
 }
-
-/* Visualisation area */
 
 #chart-states #q3-visualisation {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 16px;
+
   width: 100%;
   min-width: 0;
 }
-
-/* Line chart panels */
 
 #chart-states #q3-visualisation .q3-panel {
   display: block;
@@ -776,6 +592,7 @@ main {
   min-width: 0;
   margin: 0;
   padding: 16px;
+
   box-sizing: border-box;
 }
 
@@ -794,13 +611,13 @@ main {
   overflow: visible;
 }
 
-/* Heatmap takes the full width */
-
+/* Q3 heatmap */
 #chart-states #q3-visualisation:has(.q3-heatmap) {
   display: block !important;
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 #chart-states .q3-heatmap {
@@ -812,8 +629,6 @@ main {
   margin: 0 auto;
   overflow: visible;
 }
-
-/* Heatmap labels */
 
 #chart-states .heatmap-year,
 #chart-states .heatmap-state,
@@ -830,7 +645,7 @@ main {
 
 #chart-states .heatmap-cell {
   cursor: pointer;
-  stroke: #ffffff;
+  stroke: #fff;
   stroke-width: 1.5px;
   transition: stroke 0.15s, stroke-width 0.15s;
 }
@@ -843,39 +658,6 @@ main {
   outline: none;
 }
 
-/* Tablet */
-
-@media (max-width: 850px) {
-
-  #chart-states #q3-visualisation {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  #chart-states #q3-visualisation .q3-panel {
-    padding: 12px;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 550px) {
-
-  #chart-states #q3-visualisation {
-    grid-template-columns: 1fr;
-  }
-
-  #chart-states .q3-heatmap {
-    min-width: 850px;
-  }
-
-  #chart-states .q3-description {
-    font-size: 0.9rem;
-  }
-}
-
-/* Q3 heatmap: values displayed inside cells */
-
 #chart-states .heatmap-value {
   font-family: inherit;
   font-size: 11px;
@@ -884,3 +666,433 @@ main {
   user-select: none;
 }
 
+/* ---------- Q4: Tooltip ---------- */
+#tooltip:has(.q4-tooltip) {
+  width: max-content;
+  max-width: 220px;
+  padding: 12px 15px;
+
+  box-sizing: border-box;
+
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.q4-tooltip-values {
+  margin-top: 8px;
+}
+
+.q4-tooltip-difference {
+  margin-top: 10px;
+}
+
+.q4-tooltip-share {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+/* ---------- Q5: Two-column layout ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: start;
+  gap: 32px;
+}
+
+.two-col > * {
+  min-width: 0;
+}
+
+#fn-year-select {
+  max-width: 100%;
+}
+
+/* ---------- Takeaways ---------- */
+.takeaways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 8px 0 28px;
+}
+
+.takeaways article {
+  padding: 14px 16px;
+
+  background: #f7f3ff;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--ui-purple);
+  border-radius: 10px;
+}
+
+.takeaways h3 {
+  margin: 0 0 6px;
+  color: var(--ui-purple-dark);
+  font-size: 1.05rem;
+}
+
+.takeaways p {
+  margin: 0;
+  color: var(--muted);
+  text-align: justify;
+}
+
+/* ---------- Other information boxes ---------- */
+.story-section > .caveat {
+  width: 100%;
+  max-width: none;
+  padding: 16px 22px;
+
+  background: var(--ui-light);
+  border-left: 4px solid var(--ui-purple);
+  border-radius: 10px;
+
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-align: justify;
+
+}
+
+.story-section > .caveat h2,
+.story-section > .caveat h3 {
+  margin: 0 0 6px;
+  color: var(--ui-purple-dark);
+  font-size: 1rem;
+}
+
+.story-section > .caveat ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.story-section > .caveat li + li {
+  margin-top: 6px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 28px max(20px, calc((100% - var(--max)) / 2)) 40px;
+
+  background: var(--ui-purple-dark);
+  color: #e5d5ff;
+  font-size: 0.88rem;
+}
+
+.site-footer p {
+  margin: 0 0 6px;
+}
+
+.site-footer a {
+  color: #d6baff;
+}
+
+/* ---------- General tooltip ---------- */
+.tooltip {
+  position: absolute;
+  z-index: 40;
+  max-width: 260px;
+  padding: 8px 12px;
+
+  background: var(--ui-purple-dark);
+  color: #fff;
+  border-radius: 8px;
+
+  font-size: 0.88rem;
+  line-height: 1.45;
+
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.tooltip strong {
+  display: block;
+}
+
+/* =========================================================
+   TABLET — screens up to 900px
+   ========================================================= */
+@media (max-width: 900px) {
+  .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-nav ul {
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "eyebrow"
+      "title"
+      "lede"
+      "caveat";
+    padding: 40px 30px;
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .small-multiples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-col,
+  .takeaways {
+    grid-template-columns: 1fr;
+  }
+
+  #chart-states #q3-visualisation {
+    gap: 12px;
+  }
+
+  #chart-states #q3-visualisation .q3-panel {
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   MOBILE — screens up to 600px
+   ========================================================= */
+@media (max-width: 600px) {
+  :root {
+    --nav-height: 90px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 0 16px;
+  }
+
+  .site-nav {
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .site-nav .brand {
+    font-size: 0.98rem;
+  }
+
+  .site-nav ul {
+    gap: 8px;
+    padding: 4px 0 8px;
+  }
+
+  .site-nav ul a {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+
+  .hero {
+    gap: 16px;
+    margin-top: 16px;
+    padding: 30px 22px;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero .caveat {
+    padding: 18px;
+  }
+
+  .story-section {
+    margin: 20px 0;
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .story-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .finding {
+    font-size: 1.05rem;
+  }
+
+  .small-multiples {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  .chart-card figcaption {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .toggle {
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+
+  .takeaways {
+    gap: 14px;
+  }
+
+  .site-footer {
+    padding: 24px 16px 32px;
+  }
+
+  /* Q3 controls fit on narrow screens */
+  #chart-states .q3-controls {
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  #chart-states .q3-view-btn {
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 14px;
+    font-size: 0.88rem;
+  }
+
+  #chart-states #q3-visualisation {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #chart-states #q3-visualisation .q3-panel {
+    padding: 12px;
+  }
+
+  #chart-states .q3-description {
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+
+  /* Heatmap remains readable; swipe horizontally */
+  #chart-states #q3-visualisation:has(.q3-heatmap) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #chart-states .q3-heatmap {
+    width: 850px;
+    min-width: 850px;
+    max-width: none;
+  }
+
+  /* Keep chart labels readable on phones */
+  #chart-trend,
+  #chart-road-users,
+  #chart-age-sex,
+  #chart-fn-shares {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #chart-trend svg {
+    min-width: 650px;
+  }
+
+  #chart-road-users svg {
+    min-width: 780px;
+  }
+
+  #chart-age-sex svg {
+    min-width: 700px;
+  }
+
+  #chart-fn-shares svg {
+    min-width: 700px;
+  }
+
+  /* Q5 charts stack vertically */
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .two-col figure {
+    width: 100%;
+  }
+
+  /* Avoid tooltip overflowing the screen */
+  #tooltip {
+    max-width: min(260px, calc(100vw - 32px));
+  }
+
+  #tooltip:has(.q4-tooltip) {
+    max-width: min(220px, calc(100vw - 32px));
+  }
+}
+
+/* =========================================================
+   MOBILE — screens
+   ========================================================= */
+@media (max-width: 380px) {
+  main {
+    padding: 0 12px;
+  }
+
+  .site-nav {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .hero {
+    padding: 26px 18px;
+  }
+
+  .hero h1 {
+    font-size: 2.05rem;
+  }
+
+  .story-section {
+    padding: 20px 15px;
+  }
+
+  .story-section h2 {
+    font-size: 1.45rem;
+  }
+
+  .q-label {
+    font-size: 0.78rem;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .toggle {
+    padding: 7px 10px;
+    font-size: 0.84rem;
+  }
+}
+
+/* Wide desktop dashboard */
+@media (min-width: 1200px) {
+  .story-section {
+    padding: 42px 48px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+    gap: 24px 56px;
+    padding: 64px 56px;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+    font-size: clamp(2.8rem, 3.1vw, 3.6rem);
+  }
+}
